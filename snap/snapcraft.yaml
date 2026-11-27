@@ -24,7 +24,7 @@ description: |
 license: MIT
 grade: stable
 confinement: strict
-website: https://floci.io
+website: https://floci.io/floci/ui/
 source-code:
   - https://github.com/floci-io/floci-ui
   - https://github.com/sidalit/floci-ui-snap
