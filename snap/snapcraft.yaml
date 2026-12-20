@@ -1,6 +1,6 @@
 name: floci-ui
 base: core26
-version: '0.7.0'
+version: '0.12.0'
 title: Floci UI
 icon: snap/gui/floci-ui.png
 summary: Web console for the Floci local cloud emulators
