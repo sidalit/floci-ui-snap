@@ -7,20 +7,30 @@ summary: Web console for the Floci local cloud emulators
 description: |
   Floci UI is a browser console for the Floci local cloud emulators. Browse,
   create, inspect and delete emulated AWS, Azure, GCP and OCI resources such
-  as buckets, tables, queues, functions and secrets. It emulates nothing
-  itself and shows only what the emulators return.
+  as buckets, tables, queues, functions and secrets.
 
-  The service starts on http://127.0.0.1:4500 and expects the emulators on
-  their default local ports: Floci (AWS) on 4566, Floci AZ on 4577,
-  Floci GCP on 4588 and Floci OCI on 4599. A cloud whose emulator is not
-  running is shown as not connected.
+  **Requirements**
 
-  Change the listener or the emulator addresses with, for example:
+  You need at least one emulator, from the floci, floci-az, floci-gcp or
+  floci-oci snap.
 
-     sudo snap set floci-ui port=4600 aws-endpoint=http://127.0.0.1:4567
+  **Getting started**
 
-  The console has no login and can change every emulated resource. Keep it
-  on localhost, or expose it only to a network you trust.
+  The service starts after installation on `http://127.0.0.1:4500` and looks
+  for the emulators on their default local ports. A cloud whose emulator is
+  not running is shown as not connected.
+
+  **Settings**
+
+  To change the port of the console or the address of an emulator:
+
+     sudo snap set floci-ui port=4600
+     sudo snap set floci-ui aws-endpoint=http://127.0.0.1:4567
+
+  **Access**
+
+  The console needs no extra connection. It has no login and can change every
+  emulated resource, so open it only to networks you trust.
 license: MIT
 grade: stable
 confinement: strict
