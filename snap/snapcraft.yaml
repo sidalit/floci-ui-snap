@@ -70,11 +70,11 @@ parts:
         *) echo "unsupported architecture $CRAFT_ARCH_BUILD_FOR" >&2; exit 1 ;;
       esac
       zip="bun-linux-$arch.zip"
-      curl -fsSLo "$zip" "https://github.com/oven-sh/bun/releases/download/bun-v$version/$zip"
+      curl --retry 3 -fsSLo "$zip" "https://github.com/oven-sh/bun/releases/download/bun-v$version/$zip"
       echo "$sum  $zip" | sha256sum -c -
       unzip -q -o "$zip"
       install -Dm755 "bun-linux-$arch/bun" "$CRAFT_PART_INSTALL/bin/bun"
-      curl -fsSLo bun-LICENSE.md \
+      curl --retry 3 -fsSLo bun-LICENSE.md \
         "https://raw.githubusercontent.com/oven-sh/bun/bun-v$version/LICENSE.md"
       install -Dm644 bun-LICENSE.md "$CRAFT_PART_INSTALL/share/doc/bun/LICENSE.md"
     prime:
